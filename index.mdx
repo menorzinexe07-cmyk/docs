@@ -1,57 +1,47 @@
 ---
 title: "ZyraPay"
+sidebarTitle: "Introdução"
+icon: "house"
+mode: "wide"
 description: "Receba pagamentos via PIX com uma API simples e um checkout pronto."
 ---
 
-Crie uma cobrança, envie o link do checkout ao cliente e confirme o pagamento, tudo com uma chave de API.
-
 <CardGroup cols={2}>
-  <Card title="Início rápido" icon="bolt" href="/inicio-rapido">
-    Sua primeira cobrança em 4 passos.
-  </Card>
-
-  <Card title="Criar pagamento" icon="qrcode" href="/criar-pagamento">
-    Campos, resposta e checkout.
-  </Card>
-
-  <Card title="Consultar pagamentos" icon="magnifying-glass" href="/consultar-pagamentos">
-    Status, detalhes e listagem.
-  </Card>
-
-  <Card title="Erros" icon="triangle-exclamation" href="/erros">
-    Códigos e como resolver.
-  </Card>
+  <Card title="Início rápido" icon="bolt" href="/inicio-rapido">Sua primeira cobrança.</Card>
+  <Card title="Testar a API" icon="play" href="/criar-pagamento">Envie requisições pelo site.</Card>
+  <Card title="Bot de Discord" icon="discord" href="/bot-discord">Venda no seu servidor.</Card>
+  <Card title="Segurança" icon="shield-halved" href="/seguranca">Proteja suas vendas.</Card>
 </CardGroup>
 
 ## Como funciona
 
 <Steps>
-  <Step title="Seu sistema cria a cobrança">
-    `POST /payments` devolve o PIX e o `checkout_url`.
-  </Step>
-  <Step title="O cliente paga">
-    Ele abre o checkout, escaneia o QR Code ou copia o código.
-  </Step>
-  <Step title="Você confirma">
-    Consulte o status e entregue somente quando `paid` for `true`.
-  </Step>
+  <Step title="Crie a cobrança">Seu sistema chama a API.</Step>
+  <Step title="O cliente paga">Pelo checkout, com QR Code ou copia e cola.</Step>
+  <Step title="Confirme">Entregue quando `paid` for `true`.</Step>
 </Steps>
+
+## Calculadora de taxas
+
+<Calculadora />
 
 ## URL base
 
-```text
+```
 https://zyra-pagamentos.vercel.app/api/public/v1
 ```
 
-## Autenticação
-
-Envie a chave no cabeçalho `Authorization: Bearer SUA_CHAVE`.
-
-| Prefixo | Ambiente |
-| --- | --- |
-| `zpay_test_` | Teste, sem dinheiro real |
-| `zpay_live_` | Produção, cobra de verdade |
-
-## Taxas
-
-A conta padrão paga **2% + R\$ 0,30** por transação.
+export const Calculadora = () => {
+  const [valor, setValor] = useState(50)
+  const taxa = valor * 0.02 + 0.3
+  const real = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  return (
+    <div className="not-prose p-6 rounded-2xl border border-zinc-500/30">
+      <p className="text-sm opacity-70">Valor da venda</p>
+      <p className="text-3xl font-bold">{real(valor)}</p>
+      <input type="range" min="1" max="1000" value={valor} onChange={(e) => setValor(Number(e.target.value))} style={{ width: '100%', marginTop: 16, marginBottom: 16 }} />
+      <div className="flex justify-between text-sm"><span>Taxa estimada</span><span>{real(taxa)}</span></div>
+      <div className="flex justify-between text-sm font-bold"><span>Você recebe</span><span>{real(valor - taxa)}</span></div>
+    </div>
+  )
+}

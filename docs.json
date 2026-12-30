@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
   "name": "ZyraPay",
   "colors": {
     "primary": "#000000",
@@ -14,7 +14,8 @@
         "pages": [
           "index",
           "inicio-rapido"
-        ]
+        ],
+        "icon": "rocket"
       },
       {
         "group": "Testar a API",
@@ -23,7 +24,8 @@
           "consultar-status",
           "detalhes-pagamento",
           "listar-pagamentos"
-        ]
+        ],
+        "icon": "play"
       },
       {
         "group": "Guias",
@@ -32,14 +34,16 @@
           "bot-discord",
           "seguranca",
           "perguntas"
-        ]
+        ],
+        "icon": "book-open"
       },
       {
         "group": "Referência",
         "pages": [
           "consultar-pagamentos",
           "erros"
-        ]
+        ],
+        "icon": "file-lines"
       }
     ]
   },
@@ -48,16 +52,48 @@
       "type": "button",
       "label": "Abrir painel",
       "href": "https://zyra-pagamentos.vercel.app/login"
-    }
+    },
+    "links": [
+      {
+        "label": "Site",
+        "href": "https://zyra-pagamentos.vercel.app"
+      }
+    ]
   },
   "description": "API de pagamentos PIX da ZyraPay.",
   "appearance": {
     "default": "dark"
   },
   "background": {
+    "decoration": "grid",
     "color": {
       "light": "#FFFFFF",
       "dark": "#000000"
     }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "fonts": {
+    "family": "Inter"
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "ZyraPay",
+        "items": [
+          {
+            "label": "Site",
+            "href": "https://zyra-pagamentos.vercel.app"
+          },
+          {
+            "label": "Criar conta",
+            "href": "https://zyra-pagamentos.vercel.app/register"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,1 +1,17 @@
+---
+title: "Testar status"
+description: "Veja se um pagamento foi aprovado."
+icon: "circle-check"
+api: "GET https://zyra-pagamentos.vercel.app/api/public/v1/payments/{payment_id}/status"
+---
 
+<ParamField header="Authorization" type="string" required placeholder="Bearer zpay_test_...">`Bearer` seguido da sua chave.</ParamField>
+<ParamField path="payment_id" type="string" required>ID que começa com `zpay_`.</ParamField>
+
+Entregue o produto somente quando `paid` for `true`.
+
+<ResponseExample>
+```json 200
+{ "payment_id": "zpay_...", "status": "approved", "paid": true }
+```
+</ResponseExample>

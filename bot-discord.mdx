@@ -1,1 +1,49 @@
+---
+title: "Bot de Discord"
+description: "Venda pelo seu servidor com discord.js."
+icon: "discord"
+---
 
+<Steps>
+  <Step title="Crie a cobrança">
+
+    ```js
+    const res = await fetch('https://zyra-pagamentos.vercel.app/api/public/v1/payments', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.ZYRAPAY_API_KEY}`,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': `cart-${interaction.channelId}-1`,
+      },
+      body: JSON.stringify({
+        product_name: 'Plano Pro',
+        amount: 49.9,
+        customer: { name: interaction.user.displayName, id: interaction.user.id },
+      }),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error.message);
+    ```
+
+  </Step>
+  <Step title="Envie o botão de pagamento">
+
+    ```js
+    const button = new ButtonBuilder()
+      .setStyle(ButtonStyle.Link)
+      .setLabel('Pagar agora')
+      .setURL(data.checkout_url);
+    ```
+
+  </Step>
+  <Step title="Confirme antes de entregar">
+
+    ```js
+    const check = await fetch(`https://zyra-pagamentos.vercel.app/api/public/v1/payments/${data.payment_id}/status`, {
+      headers: { Authorization: `Bearer ${process.env.ZYRAPAY_API_KEY}` },
+    });
+    const { paid } = await check.json();
+    ```
+
+  </Step>
+</Steps>

@@ -1,1 +1,13 @@
+---
+title: "Segurança"
+description: "Como evitar golpes e vazamentos."
+icon: "shield-halved"
+---
 
+<AccordionGroup>
+  <Accordion title="Nunca entregue por comprovante ou print">Imagens podem ser falsificadas. Consulte o status pela API.</Accordion>
+  <Accordion title="Chave só no servidor">Não coloque a chave em site, app ou repositório público.</Accordion>
+  <Accordion title="Confira o pedido">Guarde o `payment_id` junto do pedido e verifique o valor antes de entregar.</Accordion>
+  <Accordion title="Use Idempotency-Key">Uma chave por pedido evita cobrança duplicada em cliques repetidos.</Accordion>
+  <Accordion title="Entregue uma vez só">Marque o pedido como entregue para não liberar duas vezes.</Accordion>
+</AccordionGroup>

@@ -1,1 +1,11 @@
+---
+title: "Detalhes do pagamento"
+description: "Valor, taxas e valor líquido."
+icon: "receipt"
+api: "GET https://zyra-pagamentos.vercel.app/api/public/v1/payments/{payment_id}"
+---
 
+<ParamField header="Authorization" type="string" required placeholder="Bearer zpay_test_...">`Bearer` seguido da sua chave.</ParamField>
+<ParamField path="payment_id" type="string" required>ID que começa com `zpay_`.</ParamField>
+
+A resposta traz produto, valor, taxas, valor líquido, status e datas.

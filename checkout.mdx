@@ -1,1 +1,17 @@
+---
+title: "Checkout"
+description: "A página pronta para o cliente pagar."
+icon: "cart-shopping"
+---
 
+Toda cobrança devolve um `checkout_url`. Envie esse link ao cliente.
+
+<CardGroup cols={3}>
+  <Card title="QR Code" icon="qrcode">Para pagar pelo app do banco.</Card>
+  <Card title="Copia e cola" icon="copy">Um botão copia o código.</Card>
+  <Card title="Ao vivo" icon="bolt">A tela atualiza quando o PIX é confirmado.</Card>
+</CardGroup>
+
+Envie `customer.name`, `customer.id` e `customer.avatar_url` para mostrar os dados do cliente.
+
+<Note>O PIX expira em 1 hora.</Note>
