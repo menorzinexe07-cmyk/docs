@@ -1,25 +1,27 @@
 ---
 title: "Criar pagamento"
-description: "POST /payments"
+description: "Gere um PIX e teste aqui mesmo."
+api: "POST https://zyra-pagamentos.vercel.app/api/public/v1/payments"
+icon: "qrcode"
 ---
 
-## Cabeçalhos
+<Warning>
+  Para testar, use uma chave `zpay_test_`. Com `zpay_live_`, o botão de teste **cria uma cobrança real**.
+</Warning>
 
-<ParamField header="Authorization" type="string" required>
-  `Bearer SUA_CHAVE`
+<ParamField header="Authorization" type="string" required placeholder="Bearer zpay_test_...">
+  Escreva `Bearer` seguido da sua chave.
 </ParamField>
 
-<ParamField header="Idempotency-Key" type="string" required>
+<ParamField header="Idempotency-Key" type="string" required placeholder="pedido-0001">
   8 a 128 letras, números, `-` ou `_`. Repetir a chave não duplica a cobrança.
 </ParamField>
 
-## Corpo
-
-<ParamField body="product_name" type="string" required>
+<ParamField body="product_name" default="Plano Pro" type="string" required>
   Nome do produto, até 200 caracteres.
 </ParamField>
 
-<ParamField body="amount" type="number" required>
+<ParamField body="amount" default="1.00" type="number" required>
   Valor em reais, com até duas casas decimais.
 </ParamField>
 
@@ -45,16 +47,34 @@ description: "POST /payments"
   </Expandable>
 </ParamField>
 
-## Exemplos
+<ResponseField name="payment_id" type="string">
+  ID usado nas consultas.
+</ResponseField>
 
-<CodeGroup>
+<ResponseField name="checkout_url" type="string">
+  Página pronta para o cliente pagar.
+</ResponseField>
+
+<ResponseField name="pix_copy_paste" type="string">
+  Código PIX copia e cola.
+</ResponseField>
+
+<ResponseField name="qr_code" type="string">
+  QR Code como imagem em `data:`.
+</ResponseField>
+
+<ResponseField name="expires_at" type="string">
+  Validade de 1 hora.
+</ResponseField>
+
+<RequestExample>
 
 ```bash cURL
 curl -X POST https://zyra-pagamentos.vercel.app/api/public/v1/payments \
   -H "Authorization: Bearer $ZYRAPAY_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: pedido-0001" \
-  -d '{"product_name":"Plano Pro","amount":49.90,"customer":{"name":"Maria","id":"123"}}'
+  -d '{"product_name":"Plano Pro","amount":49.90}'
 ```
 
 ```js Node.js
@@ -83,9 +103,9 @@ res = requests.post(
 print(res.json()["checkout_url"])
 ```
 
-</CodeGroup>
+</RequestExample>
 
-## Resposta
+<ResponseExample>
 
 ```json 201
 {
@@ -99,4 +119,8 @@ print(res.json()["checkout_url"])
 }
 ```
 
-A cobrança vale por 1 hora. Repetir a mesma `Idempotency-Key` com o mesmo valor responde `200`.
+```json 401
+{ "success": false, "error": { "code": "unauthorized", "message": "..." } }
+```
+
+</ResponseExample>
