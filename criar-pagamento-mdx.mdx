@@ -1,0 +1,74 @@
+---
+title: "CriarPagamento.mdx"
+---
+
+## Cabeçalhos
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer SUA_CHAVE`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  8 a 128 letras, números, `-` ou `_`. Repetir a chave não duplica a cobrança.
+</ParamField>
+
+## Corpo
+
+<ParamField body="product_name" type="string" required>
+  Até 200 caracteres.
+</ParamField>
+
+<ParamField body="amount" type="number" required>
+  Valor em reais, com até duas casas decimais.
+</ParamField>
+
+<ParamField body="external_reference" type="string">
+  Seu identificador do pedido.
+</ParamField>
+
+<ParamField body="customer" type="object">
+  <Expandable title="campos">
+    <ParamField body="name" type="string">
+      Nome exibido no checkout.
+    </ParamField>
+
+    <ParamField body="id" type="string">
+      ID do cliente no seu sistema.
+    </ParamField>
+
+    <ParamField body="avatar_url" type="string">
+      Imagem com URL `https`.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<RequestExample>
+
+```json Corpo
+{
+  "product_name": "Plano Pro - 1 mês",
+  "amount": 49.90,
+  "external_reference": "pedido-0001",
+  "customer": { "name": "Maria", "id": "123", "avatar_url": "https://exemplo.com/a.png" }
+}
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201
+{
+  "success": true,
+  "payment_id": "zpay_...",
+  "checkout_url": "https://zyra-pagamentos.vercel.app/pagamentos/zpay_...",
+  "status": "pending",
+  "pix_copy_paste": "000201...",
+  "qr_code": "data:image/png;base64,...",
+  "expires_at": "2026-12-30T12:00:00.000Z"
+}
+```
+
+</ResponseExample>
+
+A cobrança vale por 1 hora. Uma repetição com a mesma `Idempotency-Key` responde `200`.

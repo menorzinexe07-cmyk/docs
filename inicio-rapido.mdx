@@ -1,0 +1,24 @@
+<Steps>
+  <Step title="Crie uma chave de API">
+    Entre no painel e gere uma chave. `zpay_test_` é para testes e `zpay_live_` cobra dinheiro de verdade.
+  </Step>
+  <Step title="Crie a cobrança">
+    ```bash
+    curl -X POST https://zyra-pagamentos.vercel.app/api/public/v1/payments \
+      -H "Authorization: Bearer $ZYRAPAY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -H "Idempotency-Key: pedido-0001" \
+      -d '{"product_name":"Plano Pro","amount":49.90}'
+    ```
+  </Step>
+  <Step title="Envie o checkout">
+    Mande o `checkout_url` da resposta ao cliente.
+  </Step>
+  <Step title="Confirme o pagamento">
+    Consulte o status e libere o produto somente quando `paid` for `true`.
+  </Step>
+</Steps>
+
+<Warning>
+  A chave de API deve ficar só no seu servidor ou bot. Nunca a coloque no navegador.
+</Warning>

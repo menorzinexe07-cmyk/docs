@@ -1,0 +1,15 @@
+```json
+{ "success": false, "error": { "code": "unauthorized", "message": "..." } }
+```
+
+| HTTP | Código | O que fazer |
+| --- | --- | --- |
+| 400 | `invalid_json`, `invalid_query`, `invalid_idempotency_key` | Revise o formato da requisição. |
+| 401 | `unauthorized` | Confira a chave de API. |
+| 404 | `payment_not_found`, `not_found` | Confira o ID e a rota. |
+| 409 | `idempotency_conflict` | Use outra chave para outro valor. |
+| 413 | `payload_too_large` | Reduza o corpo. |
+| 422 | `invalid_payment` | Revise os campos. |
+| 503 | `gateway_not_configured`, `service_unavailable` | Tente mais tarde com a mesma `Idempotency-Key`. |
+
+Saldo, cancelamento e reembolso ainda não estão disponíveis.

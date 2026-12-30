@@ -1,0 +1,45 @@
+---
+title: "ConsultarPagamento.mdx"
+---
+
+Todas as rotas exigem `Authorization: Bearer SUA_CHAVE`.
+
+## Status
+
+`GET /payments/{payment_id}/status`
+
+```json
+{ "payment_id": "zpay_...", "status": "approved", "paid": true }
+```
+
+## Detalhes
+
+`GET /payments/{payment_id}` devolve produto, valor, taxas, valor líquido, status e datas.
+
+## Listagem
+
+`GET /payments` devolve 20 itens por página.
+
+<ParamField query="page" type="integer">
+  Padrão: 1.
+</ParamField>
+
+<ParamField query="status" type="string">
+  `pending`, `approved`, `expired`, `cancelled`, `refunded` ou `failed`.
+</ParamField>
+
+<ParamField query="from" type="string">
+  Data inicial em ISO 8601.
+</ParamField>
+
+<ParamField query="to" type="string">
+  Data final em ISO 8601.
+</ParamField>
+
+<ParamField query="external_reference" type="string">
+  Seu identificador.
+</ParamField>
+
+<Note>
+  Ainda não há webhook. O status é atualizado quando o pagamento é consultado ou o checkout está aberto; a listagem não consulta o banco.
+</Note>
