@@ -1,0 +1,27 @@
+---
+title: "ListarPagamentos.mdx"
+---
+
+<ParamField header="Authorization" type="string" required placeholder="Bearer zpay_test_...">
+  `Bearer` seguido da sua chave.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Padrão: 1.
+</ParamField>
+
+<ParamField query="status" type="string">
+  `pending`, `approved`, `expired`, `cancelled`, `refunded` ou `failed`.
+</ParamField>
+
+<ParamField query="from" type="string">
+  Data inicial em ISO 8601.
+</ParamField>
+
+<ParamField query="to" type="string">
+  Data final em ISO 8601.
+</ParamField>
+
+<ParamField query="external_reference" type="string">
+  Seu identificador do pedido.
+</ParamField>

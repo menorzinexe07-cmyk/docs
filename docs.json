@@ -7,20 +7,45 @@
     "light": "#FFFFFF",
     "dark": "#000000"
   },
-  "favicon": "/favicon.svg",
   "navigation": {
-    "groups": [
+    "pages": [
+      "perguntas-mdx",
+      "seguranca-mdx",
+      "bot-discord-mdx",
+      "checkout-mdx",
+      "chaves-e-ambientes-mdx",
+      "listar-pagamentos-mdx",
+      "detalhes-pagamento-mdx",
+      "consultar-status-mdx",
       {
         "group": "Começar",
         "pages": [
           "index",
-          "inicio-rapido"
+          "inicio-rapido",
+          "chaves-e-ambientes"
         ]
       },
       {
-        "group": "API",
+        "group": "Testar a API",
         "pages": [
           "criar-pagamento",
+          "consultar-status",
+          "detalhes-pagamento",
+          "listar-pagamentos"
+        ]
+      },
+      {
+        "group": "Guias",
+        "pages": [
+          "checkout",
+          "bot-discord",
+          "seguranca",
+          "perguntas"
+        ]
+      },
+      {
+        "group": "Referência",
+        "pages": [
           "consultar-pagamentos",
           "erros"
         ]
@@ -43,8 +68,5 @@
       "light": "#FFFFFF",
       "dark": "#000000"
     }
-  },
-  "footer": {
-    "socials": {}
   }
 }

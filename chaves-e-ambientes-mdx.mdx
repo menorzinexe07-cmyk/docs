@@ -1,0 +1,20 @@
+---
+title: "Chaves-e-ambientes.mdx"
+---
+
+| Chave | Ambiente | Dinheiro |
+| --- | --- | --- |
+| `zpay_test_` | Homologação | Não movimenta dinheiro real |
+| `zpay_live_` | Produção | Cobra de verdade |
+
+<Steps>
+  <Step title="Gere a chave">
+    No painel, crie uma chave para o ambiente que vai usar.
+  </Step>
+  <Step title="Guarde em segredo">
+    Coloque no `.env` do seu servidor: `ZYRAPAY_API_KEY=...`
+  </Step>
+  <Step title="Se vazar, revogue">
+    Revogue no painel e gere outra na mesma hora.
+  </Step>
+</Steps>
