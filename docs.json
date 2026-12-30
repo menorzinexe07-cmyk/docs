@@ -9,20 +9,11 @@
   },
   "navigation": {
     "pages": [
-      "perguntas-mdx",
-      "seguranca-mdx",
-      "bot-discord-mdx",
-      "checkout-mdx",
-      "chaves-e-ambientes-mdx",
-      "listar-pagamentos-mdx",
-      "detalhes-pagamento-mdx",
-      "consultar-status-mdx",
       {
         "group": "Começar",
         "pages": [
           "index",
-          "inicio-rapido",
-          "chaves-e-ambientes"
+          "inicio-rapido"
         ]
       },
       {
