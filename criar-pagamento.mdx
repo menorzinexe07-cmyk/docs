@@ -1,1 +1,102 @@
+---
+title: "Criar pagamento"
+description: "POST /payments"
+---
 
+## Cabeçalhos
+
+<ParamField header="Authorization" type="string" required>
+  `Bearer SUA_CHAVE`
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  8 a 128 letras, números, `-` ou `_`. Repetir a chave não duplica a cobrança.
+</ParamField>
+
+## Corpo
+
+<ParamField body="product_name" type="string" required>
+  Nome do produto, até 200 caracteres.
+</ParamField>
+
+<ParamField body="amount" type="number" required>
+  Valor em reais, com até duas casas decimais.
+</ParamField>
+
+<ParamField body="external_reference" type="string">
+  Seu identificador do pedido.
+</ParamField>
+
+<ParamField body="customer" type="object">
+  Dados exibidos no checkout.
+
+  <Expandable title="campos">
+    <ParamField body="name" type="string">
+      Nome do cliente.
+    </ParamField>
+
+    <ParamField body="id" type="string">
+      ID do cliente no seu sistema.
+    </ParamField>
+
+    <ParamField body="avatar_url" type="string">
+      Imagem com URL `https`.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+## Exemplos
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://zyra-pagamentos.vercel.app/api/public/v1/payments \
+  -H "Authorization: Bearer $ZYRAPAY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: pedido-0001" \
+  -d '{"product_name":"Plano Pro","amount":49.90,"customer":{"name":"Maria","id":"123"}}'
+```
+
+```js Node.js
+const res = await fetch('https://zyra-pagamentos.vercel.app/api/public/v1/payments', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.ZYRAPAY_API_KEY}`,
+    'Content-Type': 'application/json',
+    'Idempotency-Key': 'pedido-0001',
+  },
+  body: JSON.stringify({ product_name: 'Plano Pro', amount: 49.9 }),
+});
+const data = await res.json();
+console.log(data.checkout_url);
+```
+
+```python Python
+import os, requests
+
+res = requests.post(
+    "https://zyra-pagamentos.vercel.app/api/public/v1/payments",
+    headers={"Authorization": f"Bearer {os.environ['ZYRAPAY_API_KEY']}", "Idempotency-Key": "pedido-0001"},
+    json={"product_name": "Plano Pro", "amount": 49.9},
+    timeout=20,
+)
+print(res.json()["checkout_url"])
+```
+
+</CodeGroup>
+
+## Resposta
+
+```json 201
+{
+  "success": true,
+  "payment_id": "zpay_...",
+  "checkout_url": "https://zyra-pagamentos.vercel.app/pagamentos/zpay_...",
+  "status": "pending",
+  "pix_copy_paste": "000201...",
+  "qr_code": "data:image/png;base64,...",
+  "expires_at": "2026-12-30T12:00:00.000Z"
+}
+```
+
+A cobrança vale por 1 hora. Repetir a mesma `Idempotency-Key` com o mesmo valor responde `200`.
